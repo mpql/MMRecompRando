@@ -11,18 +11,18 @@ id = "mm_recomp_rando"
 version = "0.8.0"
 
 # The name that will show up for this mod in the mod menu. This should be human readable.
-display_name = "Always Spin Attack"
+display_name = "MMRecompRando"
 
 # The description that will show up when this mod is displayed in the mod menu. This should be human readable.
 description =  """
-This is an example mod for Majora's Mask: Recompiled that can be used as a template for creating mods. \
-When this mod is enabled, you will always perform a quickspin when swinging your sword.
+funny zelda rando
+move the zelda things around
 
-For more details, see https://github.com/Zelda64Recomp/MMRecompModTemplate."""
+https://github.com/RecompRando/MMRecompRando"""
 
 # A short description that will show up in this mod's entry in the mod list. This should be human readable and kept short
 # to prevent it from being cut off due to the limited space.
-short_description = "Always perform a quickspin when swinging your sword."
+short_description = "schnigedy ding-dong"
 
 # Authors of this mod.
 authors = [ "ThatHypedPerson", "PixelShake92", "Muervo_", "dcvz", "CelestialKitsune", "VincentsSin", "LittleCube" ]
