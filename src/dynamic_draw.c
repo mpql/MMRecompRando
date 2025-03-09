@@ -746,7 +746,7 @@ bool loadObject(PlayState* play, void** objectSegment, OSMesgQueue* objectLoadQu
         }
         *objectSegment = ZeldaArena_Malloc(objectSize);
         osCreateMesgQueue(objectLoadQueue, &objectLoadMsg, 1);
-        DmaMgr_SendRequestImpl(&objectDmaRequest, *objectSegment, gObjectTable[objectId].vromStart,
+        DmaMgr_RequestAsync(&objectDmaRequest, *objectSegment, gObjectTable[objectId].vromStart,
                                objectSize, 0, objectLoadQueue, NULL);
         return true;
     }

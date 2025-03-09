@@ -134,7 +134,7 @@ RECOMP_PATCH void EnTrt_TryToGiveRedPotionAfterSurprised(EnTrt* this, PlayState*
 }
 
 RECOMP_PATCH void EnTrt_TryToGiveRedPotion(EnTrt* this, PlayState* play) {
-    if ((Message_GetState(&play->msgCtx) == TEXT_STATE_5) && Message_ShouldAdvance(play)) {
+    if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
         if (this->textId == 0x83C) {
             if (Inventory_HasEmptyBottle()) {
                 if (this->cutsceneState == ENTRT_CUTSCENESTATE_PLAYING) {
@@ -164,7 +164,7 @@ void EnTrt_TryToGiveRedPotion(EnTrt* this, PlayState* play);
 void EnTrt_Surprised(EnTrt* this, PlayState* play);
 
 RECOMP_PATCH void EnTrt_StartRedPotionConversation(EnTrt* this, PlayState* play) {
-    if ((Message_GetState(&play->msgCtx) == TEXT_STATE_5) && Message_ShouldAdvance(play)) {
+    if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
         if (this->textId == 0x88F) {
             //if (Inventory_HasEmptyBottle() || !CHECK_WEEKEVENTREG(WEEKEVENTREG_RECEIVED_KOTAKE_BOTTLE)) {
             if (!rando_location_is_checked(GI_POTION_RED_BOTTLE) || !CHECK_WEEKEVENTREG(WEEKEVENTREG_RECEIVED_KOTAKE_BOTTLE)) {
@@ -387,7 +387,7 @@ RECOMP_PATCH void func_80AD3EF0(EnTrt2* this, PlayState* play) {
                 this->unk_3B2 = 10;
             }
         }
-    } else if ((talkState == TEXT_STATE_5) && Message_ShouldAdvance(play)) {
+    } else if ((talkState == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
         play->msgCtx.msgMode = MSGMODE_TEXT_CLOSING;
         play->msgCtx.stateTimer = 4;
         this->unk_3B2 = 12;

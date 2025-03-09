@@ -249,7 +249,7 @@ MsgScript D_80A5138C[] = {
     /* 0x007D 0x01 */ MSCRIPT_CMD_DONE(),
 };
 
-s32 Actor_ProcessTalkRequest(Actor* actor, GameState* gameState);
+s32 Actor_TalkOfferAccepted(Actor* actor, GameState* gameState);
 void* func_80A50DF8(EnDnh* this, PlayState* play);
 void func_80A50F38(EnDnh* this, PlayState* play);
 void EnDnh_DoNothing(EnDnh* this, PlayState* play);

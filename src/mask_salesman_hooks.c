@@ -166,7 +166,7 @@ extern AnimationInfo sHappyMaskSalesmanAnimationInfo[];
 extern FlexSkeletonHeader gHappyMaskSalesmanSkel;
 extern AnimationHeader gHappyMaskSalesmanIdleAnim;
 
-s32 Actor_ProcessTalkRequest(Actor* actor, GameState* gameState);
+s32 Actor_TalkOfferAccepted(Actor* actor, GameState* gameState);
 
 void EnOsn_DoNothing(EnOsn* this, PlayState* play);
 void EnOsn_StartCutscene(EnOsn* this, PlayState* play);
@@ -278,7 +278,7 @@ RECOMP_PATCH void EnOsn_Idle(EnOsn* this, PlayState* play) {
             //this->actionFunc = EnOsn_StartCutscene;
             EnOsn_GiveRandoItem(this, play);
         }
-    }/* else if (Actor_ProcessTalkRequest(&this->actor, &play->state)) {
+    }/* else if (Actor_TalkOfferAccepted(&this->actor, &play->state)) {
         this->textId = EnOsn_GetInitialText(this, play);
         Message_StartTextbox(play, this->textId, &this->actor);
         this->actionFunc = EnOsn_Talk;

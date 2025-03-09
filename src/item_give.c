@@ -781,7 +781,7 @@ RECOMP_PATCH void func_80838830(Player* this, s16 objectId) {
         objectSize = gObjectTable[objectId].vromEnd - gObjectTable[objectId].vromStart;
         this->giObjectSegment = ZeldaArena_Malloc(objectSize);
         osCreateMesgQueue(&this->giObjectLoadQueue, &this->giObjectLoadMsg, 1);
-        DmaMgr_SendRequestImpl(&this->giObjectDmaRequest, this->giObjectSegment, gObjectTable[objectId].vromStart,
+        DmaMgr_RequestAsync(&this->giObjectDmaRequest, this->giObjectSegment, gObjectTable[objectId].vromStart,
                                gObjectTable[objectId].vromEnd - gObjectTable[objectId].vromStart, 0,
                                &this->giObjectLoadQueue, NULL);
     } else {
@@ -865,11 +865,11 @@ typedef struct AnimSfxEntry {
     /* 0x2 */ s16 flags; // negative marks the end
 } AnimSfxEntry;          // size = 0x4
 
-extern LinkAnimationHeader gPlayerAnim_pn_getA;
-extern LinkAnimationHeader gPlayerAnim_pn_getB;
-extern LinkAnimationHeader gPlayerAnim_link_demo_get_itemA;
-extern LinkAnimationHeader gPlayerAnim_link_demo_get_itemB;
-extern LinkAnimationHeader gPlayerAnim_link_normal_box_kick;
+extern PlayerAnimationHeader gPlayerAnim_pn_getA;
+extern PlayerAnimationHeader gPlayerAnim_pn_getB;
+extern PlayerAnimationHeader gPlayerAnim_link_demo_get_itemA;
+extern PlayerAnimationHeader gPlayerAnim_link_demo_get_itemB;
+extern PlayerAnimationHeader gPlayerAnim_link_normal_box_kick;
 
 extern AnimSfxEntry D_8085D73C[];
 extern AnimSfxEntry D_8085D74C[];
@@ -1187,9 +1187,9 @@ RECOMP_PATCH u8 Item_CheckObtainabilityImpl(u8 item) {
     return gSaveContext.save.saveInfo.inventory.items[slot];
 }
 
-extern LinkAnimationHeader gPlayerAnim_pn_getB;
-extern LinkAnimationHeader gPlayerAnim_link_demo_get_itemB;
-extern LinkAnimationHeader gPlayerAnim_link_normal_box_kick;
+extern PlayerAnimationHeader gPlayerAnim_pn_getB;
+extern PlayerAnimationHeader gPlayerAnim_link_demo_get_itemB;
+extern PlayerAnimationHeader gPlayerAnim_link_normal_box_kick;
 
 struct struct_80867BDC_a0;
 

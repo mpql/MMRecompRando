@@ -446,7 +446,7 @@ RECOMP_PATCH void EnTrt_SelectItem(EnTrt* this, PlayState* play) {
                         break;
                 }
             }
-        } else if ((talkState == TEXT_STATE_5) && Message_ShouldAdvance(play)) {
+        } else if ((talkState == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
             // if (!Inventory_HasEmptyBottle()) {
             if (!Inventory_HasEmptyBottle() && !rando_shopsanity_enabled()) {
                 Audio_PlaySfx(NA_SE_SY_ERROR);

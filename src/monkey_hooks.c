@@ -215,7 +215,7 @@ s32 EnMnk_PlayerIsInTalkRange(EnMnk* this, PlayState* play);
 void EnMnk_MonkeyTiedUp_TransitionAfterTalk(EnMnk* this, PlayState* play);
 void EnMnk_MonkeyTiedUp_ReactToWrongInstrument(EnMnk* this, PlayState* play);
 
-s32 Actor_ProcessTalkRequest(Actor* this, GameState* play);
+s32 Actor_TalkOfferAccepted(Actor* this, GameState* play);
 
 RECOMP_PATCH void EnMnk_MonkeyTiedUp_Wait(EnMnk* this, PlayState* play) {
     s32 pad;
@@ -273,7 +273,7 @@ RECOMP_PATCH void EnMnk_MonkeyTiedUp_WaitForInstrument(EnMnk* this, PlayState* p
         this->picto.actor.csId = this->csIdList[0];
         Message_StartTextbox(play, this->picto.actor.textId, NULL);
         CutsceneManager_Queue(this->picto.actor.csId);
-    } else if (Actor_ProcessTalkRequest(&this->picto.actor, &play->state)) {
+    } else if (Actor_TalkOfferAccepted(&this->picto.actor, &play->state)) {
         this->actionFunc = EnMnk_MonkeyTiedUp_TransitionAfterTalk;
         EnMnk_MonkeyTiedUp_SetAnim(this, MONKEY_TIEDUP_ANIM_KICKAROUND);
     } else if (EnMnk_PlayerIsInTalkRange(this, play)) {

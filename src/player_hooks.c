@@ -8,8 +8,8 @@
 
 #define LINK_GORON_SHIELDING_LIMB_MAX 0x05
 
-extern LinkAnimationHeader gPlayerAnim_clink_normal_okarina_walk;
-extern LinkAnimationHeader gPlayerAnim_clink_normal_okarina_walkB;
+extern PlayerAnimationHeader gPlayerAnim_clink_normal_okarina_walk;
+extern PlayerAnimationHeader gPlayerAnim_clink_normal_okarina_walkB;
 
 extern AnimationHeader gLinkGoronShieldingAnim;
 

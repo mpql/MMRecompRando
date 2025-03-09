@@ -159,7 +159,7 @@ RECOMP_PATCH void func_80ADC37C(EnSellnuts* this, PlayState* play) {
     Actor_MoveWithoutGravity(&this->actor);
     if (this->unk_366 == 2) {
         if (CutsceneManager_IsNext(this->csId)) {
-            func_800B7298(play, NULL, PLAYER_CSACTION_END);
+            Player_SetCsActionWithHaltedActors(play, NULL, PLAYER_CSACTION_END);
             this->unk_366 = 3;
         } else {
             CutsceneManager_Queue(this->csId);
@@ -183,7 +183,7 @@ RECOMP_PATCH void func_80ADC7B4(EnSellnuts* this, PlayState* play) {
 
     if (this->unk_366 == 0) {
         if (CutsceneManager_IsNext(this->csId)) {
-            func_800B7298(play, NULL, PLAYER_CSACTION_END);
+            Player_SetCsActionWithHaltedActors(play, NULL, PLAYER_CSACTION_END);
             this->unk_366 = 1;
         } else {
             if (CutsceneManager_GetCurrentCsId() == CS_ID_GLOBAL_TALK) {
@@ -191,7 +191,7 @@ RECOMP_PATCH void func_80ADC7B4(EnSellnuts* this, PlayState* play) {
             }
             CutsceneManager_Queue(this->csId);
         }
-    } else if ((this->unk_366 == 1) && (talkState == TEXT_STATE_5) && Message_ShouldAdvance(play)) {
+    } else if ((this->unk_366 == 1) && (talkState == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
         play->msgCtx.msgMode = MSGMODE_TEXT_CLOSING;
         play->msgCtx.stateTimer = 4;
         this->unk_366 = 0;
@@ -213,7 +213,7 @@ RECOMP_PATCH void func_80ADBE80(EnSellnuts* this, PlayState* play) {
     func_80ADAE64(this);
     if (this->unk_366 == 0) {
         if (CutsceneManager_IsNext(this->csId)) {
-            func_800B7298(play, NULL, PLAYER_CSACTION_END);
+            Player_SetCsActionWithHaltedActors(play, NULL, PLAYER_CSACTION_END);
             this->unk_366 = 1;
         } else {
             if (CutsceneManager_GetCurrentCsId() == CS_ID_GLOBAL_TALK) {
@@ -243,7 +243,7 @@ RECOMP_PATCH void func_80ADC8C4(EnSellnuts* this, PlayState* play) {
 
     if (this->unk_366 == 0) {
         if (CutsceneManager_IsNext(this->csId)) {
-            func_800B7298(play, NULL, PLAYER_CSACTION_END);
+            Player_SetCsActionWithHaltedActors(play, NULL, PLAYER_CSACTION_END);
             this->unk_366 = 1;
         } else {
             if (CutsceneManager_GetCurrentCsId() == CS_ID_GLOBAL_TALK) {

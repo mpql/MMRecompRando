@@ -115,7 +115,7 @@ RECOMP_PATCH void EnBigpo_SelectRandomFireLocations(EnBigpo* this, PlayState* pl
                 randomFirePo->actor.params = BIG_POE_TYPE_CHOSEN_FIRE;
                 randomFirePo->actor.parent = (Actor*)this;
                 randomFirePo->actor.update = EnBigpo_UpdateFire;
-                func_800BC154(play, &play->actorCtx, &randomFirePo->actor, ACTORCAT_PROP);
+                Actor_ChangeCategory(play, &play->actorCtx, &randomFirePo->actor, ACTORCAT_PROP);
                 randomFirePo->unk20C = fireIndex;
                 randomFirePo->actor.flags &= ~ACTOR_FLAG_TARGETABLE;
                 // make invisible by size: 0
@@ -133,7 +133,7 @@ RECOMP_PATCH void EnBigpo_SelectRandomFireLocations(EnBigpo* this, PlayState* pl
                 //     Math_Vec3f_Copy(&this->fires[fireIndex].pos, &randomFirePo->actor.world.pos);
                 //     randomFirePo->actor.parent = (Actor*)this;
                 //     randomFirePo->actor.update = EnBigpo_UpdateFire;
-                //     func_800BC154(play, &play->actorCtx, &randomFirePo->actor, ACTORCAT_PROP);
+                //     Actor_ChangeCategory(play, &play->actorCtx, &randomFirePo->actor, ACTORCAT_PROP);
                 //     randomFirePo->unk20C = fireIndex;
                 //     randomFirePo->actor.flags &= ~ACTOR_FLAG_TARGETABLE;
                 //     // make invisible by size: 0
